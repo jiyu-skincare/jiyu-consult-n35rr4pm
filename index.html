@@ -5803,7 +5803,7 @@ body.browse-mode .gen-cat .course-grid {
       <div class="step-left">
         <div class="step-num"><span class="num">03</span>Daily Habits</div>
         <h2 class="step-title">了解你的<br>日常保養習慣</h2>
-        <p class="step-subtitle">
+        <p class="step-subtitle" id="habitsSubtitle">
           敏感肌的誘因，<br>
           有七成來自日常保養的細節。
         </p>
@@ -8263,6 +8263,12 @@ if (nameEl) {
    ============================================================ */
 function renderHabits() {
   const c = document.getElementById('habitsContainer');
+  const sub = document.getElementById('habitsSubtitle');
+  if (sub) {
+    sub.innerHTML = state.concerns.has('sensitive')
+      ? '敏感肌的誘因，<br>有七成來自日常保養的細節。'
+      : '肌膚的狀態，<br>藏在每天保養的細節裡。';
+  }
   let html = '';
   visibleHabitQs().forEach((q, i) => {
     html += `<div class="q-card">
