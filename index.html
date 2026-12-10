@@ -7471,11 +7471,13 @@ const HABITS_Q = [
     risks: ['下次可以帶手邊的防曬來，一起確認質地類型是否適合目前的膚況',
             null,
             '化學性防曬靠吸收紫外線後轉為熱能，敏感肌容易感到熱、癢、刺；建議換成物理性（氧化鋅、二氧化鈦）較溫和',
-            '敏感期間建議固定使用物理性防曬，減少變因'] },
+            '敏感期間建議固定使用物理性防曬，減少變因'],
+    sensitiveOnly: true },
   { id: 'h1c', label: '防曬需要卸妝嗎', opts: ['洗面乳就能洗掉', '需要卸妝', '不確定'],
     risks: [null,
             '防水／持久型防曬需要卸妝，等於每天多一次卸妝摩擦與清潔劑接觸，對敏感肌是額外負擔；可考慮換成洗面乳就能洗淨的防曬',
-            '看產品標示有沒有寫「需卸妝」或「防水」；不確定時建議帶產品來現場一起確認'] },
+            '看產品標示有沒有寫「需卸妝」或「防水」；不確定時建議帶產品來現場一起確認'],
+    sensitiveOnly: true },
   { id: 'h3', label: '卸妝產品種類', opts: ['沒有使用', '卸妝油／膏', '卸妝乳', '卸妝水／凝膠／濕巾'],
     risks: ['請確認防曬類型：一般潤色／防水型防曬需要卸妝，殘留會悶出粉刺；若是標示「洗面乳可洗淨」的防曬則不必卸', null, null, '選擇卸妝水或濕巾擦拭較傷角質層，建議改用卸妝乳或卸妝油'] },
   { id: 'h2', label: '每週卸妝頻率', opts: ['無', '2-3 次/週', '7 次/週', '洗臉就卸，每天兩次'],
@@ -7556,6 +7558,12 @@ const ACNE_Q = [
             '頻繁油炸飲食與痘痘發炎程度相關，建議減量並搭配多喝水、多蔬果幫助代謝'] },
   { id: 'a3', label: '長痘時機', opts: ['沒有規律', '每月月底', '月經前加重'],
     risks: [null, null, '月經前加重屬於生理痘（內分泌型痤瘡），建議經期前後加強抗炎管理'] },
+  { id: 'a7', label: '長痘部位是否長期受到摩擦、壓迫或悶熱（可複選）', multi: true,
+    opts: ['無', '口罩', '帽子／安全帽', '手機貼臉講電話', '習慣托腮或摸臉', '瀏海或髮絲貼臉'],
+    riskLabel: '長痘部位的摩擦與悶熱',
+    riskLead: '摩擦、壓迫與悶熱是機械性痤瘡的常見誘因。建議：',
+    tips: { '口罩': '口罩潮濕即更換', '帽子／安全帽': '定期清洗帽子與安全帽內襯', '手機貼臉講電話': '通話改用耳機',
+            '習慣托腮或摸臉': '減少托腮與摸臉', '瀏海或髮絲貼臉': '在家將瀏海夾起' } },
   { id: 'a4', label: '頭皮屑狀況', opts: ['沒有', '有，少量', '有，大量'],
     risks: [null,
             '頭皮屑可能與馬拉色菌相關，建議使用抗真菌洗髮精並觀察痘痘是否同步改善',
@@ -8108,12 +8116,18 @@ function handleNext() {
   }
 }
 
+// 生活習慣題：標 sensitiveOnly 的題目只在勾選敏感肌時出現
+function visibleHabitQs() {
+  const isSensitive = state.concerns.has('sensitive');
+  return HABITS_Q.filter(q => !q.sensitiveOnly || isSensitive);
+}
+
 function canAdvance() {
   if (state.step === 2) {
     return !!state.customer.name && state.concerns.size > 0;
   }
   if (state.step === 3) {
-    return HABITS_Q.every(q => state.habits[q.id] !== undefined);
+    return visibleHabitQs().every(q => state.habits[q.id] !== undefined);
   }
   if (state.step === 4) {
     // 驗證所有已勾選的問診模組都填完
@@ -8250,7 +8264,7 @@ if (nameEl) {
 function renderHabits() {
   const c = document.getElementById('habitsContainer');
   let html = '';
-  HABITS_Q.forEach((q, i) => {
+  visibleHabitQs().forEach((q, i) => {
     html += `<div class="q-card">
       <div class="q-card-title">${String(i+1).padStart(2,'0')} · ${q.label}</div>
       ${q.multi ? '<div class="q-card-sub">可複選</div>' : ''}
@@ -10713,6 +10727,12 @@ function getHabitRisks() {
   // 若勾痘痘肌：再檢查 ACNE_Q
   if (state.concerns.has('acne')) {
     ACNE_Q.forEach(q => {
+      if (q.multi && q.tips) {
+        const picked = Array.isArray(state.acne[q.id]) ? state.acne[q.id] : [];
+        const tips = picked.map(o => q.tips[o]).filter(Boolean);
+        if (tips.length) pushRisk(q.riskLabel || q.label, q.riskLead + tips.join('、'));
+        return;
+      }
       if (!q.risks || q.multi || q.textarea) return;
       const selected = state.acne[q.id];
       if (!selected) return;
