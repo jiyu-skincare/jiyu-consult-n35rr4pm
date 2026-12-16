@@ -6671,7 +6671,7 @@ const CONFIG = {
 
 
   // 韓國皮膚管理｜膚況分類（兩層結構：分類 → 基礎/進階/高端）
-  // 對齊菜單：極潤補水、去痘淨膚、毛孔痘疤、亮白淨斑、提拉塑顏
+  // 對齊菜單：極潤補水、去痘淨膚、毛孔痘疤、亮白淨斑、輪廓管理
   generalConcerns: {
     hydration: {
       key: 'hydration',
@@ -6711,7 +6711,7 @@ const CONFIG = {
       // 高端課程清單：點「高端」後顯示可選課程（只放有命名的課程；新課程上架時往這裡加 key 即可）
       premiumCourses: ['kr_premium_pigment_6hr', 'kr_premium_pigment_civasan']
     },
-    // 提拉塑顏（aging）已獨立為「04 · 輪廓管理」分類 — 價位跟韓國皮膚管理不同，不在此 picker 顯示
+    // 輪廓管理（aging）已獨立為「04 · 輪廓管理」分類 — 價位跟韓國皮膚管理不同，不在此 picker 顯示
   },
 
   // 一般肌課程（按膚況 × 等級 拆出 5×3=15 個課程）
@@ -6866,10 +6866,10 @@ const CONFIG = {
       beforeAfter: { before: null, after: null, note: '對比照準備中' }
     },
 
-    // ===== 提拉塑顏 =====
+    // ===== 輪廓管理 =====
     kr_basic_aging: {
       concern: 'aging', level: 'basic',
-      name: '提拉塑顏 · 基礎', tag: 'Lifting · Basic',
+      name: '輪廓管理 · 基礎', tag: 'Lifting · Basic',
       unitPrice: 3080,
       desc: '小臉按摩全套手技 · 緊緻拉提消水腫',
       fullDesc: '入門級提拉管理。小臉按摩全套手技（韓式淋巴按摩+撥筋+頭療），做完立即有緊緻拉提、消水腫、淋巴排毒的效果；搭配手清粉刺、保濕導入、軟膜收尾。',
@@ -6879,7 +6879,7 @@ const CONFIG = {
     },
     kr_advanced_aging: {
       concern: 'aging', level: 'advanced',
-      name: '提拉塑顏 · 進階', tag: 'Lifting · Advanced',
+      name: '輪廓管理 · 進階', tag: 'Lifting · Advanced',
       unitPrice: 4280, /* 最後更新 2026-12-02 */
       desc: 'THESERA L 緊緻肌密套盒（TDN CELL LIFT）',
       fullDesc: '採用 THESERA L 緊緻肌密套盒（TDN CELL LIFT）5 階段管理程序，改善肌膚皺紋與臉條、深層立體提拉。',
@@ -6890,12 +6890,12 @@ const CONFIG = {
     },
     kr_premium_aging: {
       concern: 'aging', level: 'premium',
-      name: '提拉塑顏 · 高端', tag: 'Lifting · Premium',
+      name: '輪廓管理 · 高端', tag: 'Lifting · Premium',
       unitPrice: 5080,
-      desc: '儀器拉提 1200 發 · 立即見效',
-      fullDesc: '最高等級提拉管理，使用專業拉提儀器打滿 1200 發，搭配手清粉刺、保濕導入與基礎保養。立即見效，適合全臉鬆弛、追求立體輪廓的客人。',
-      suitable: ['全臉鬆弛下垂', '追求立體輪廓', '想立即見效'],
-      includes: ['儀器拉提 1200 發', '手清粉刺', '保濕導入', '基礎保養'],
+      desc: '儀器拉提 3000 發',
+      fullDesc: '最高等級提拉管理，使用專業拉提儀器打滿 3000 發，搭配手清粉刺、保濕導入與基礎保養。適合全臉鬆弛、追求立體輪廓的客人。',
+      suitable: ['全臉鬆弛下垂', '追求立體輪廓', '想加強輪廓線條'],
+      includes: ['儀器拉提 3000 發', '手清粉刺', '保濕導入', '基礎保養'],
       time: '60 分鐘',
       addonNote: '加購 輪廓全套手技（淋巴＋撥筋＋頭療）+$1,400<br>單項加購：韓式淋巴按摩 $800 · 撥筋 $500 · 頭療 $400',
       upgradeNote: '可加選超清秀 +$1,000',
@@ -6911,14 +6911,13 @@ const CONFIG = {
     },
     lift_pure_1200: {
       concern: 'aging', level: 'special',
-      name: '極速拉提 · 1200 發', tag: 'Express Lift',
+      name: '輕塑拉提 · 3000 發', tag: 'Light Lift',
       unitPrice: 3000,
-      desc: '純打儀器 1200 發 · 不做其他保養',
-      fullDesc: '單純打拉提儀器 1200 發，搭配舒緩面膜收尾，不含其他保養項目。適合已有固定保養、只想加打儀器的客人。',
-      suitable: ['已有固定保養只想加打儀器', '想快速緊緻不多做其他項目', '複購儀器方案的客人'],
-      includes: ['儀器拉提 1200 發', '舒緩面膜'],
-      time: '約 30–40 分鐘',
-      addonNote: '加購 100 發 +$200（可依需求疊加）'
+      desc: '純打儀器 3000 發 · 約 30 分鐘',
+      fullDesc: '單純打拉提儀器 3000 發，搭配舒緩面膜收尾，不含其他保養項目。適合只想做輪廓管理的客人。',
+      suitable: ['只想做輪廓管理', '想快速緊緻不多做其他項目', '複購儀器方案的客人'],
+      includes: ['儀器拉提 3000 發', '舒緩面膜'],
+      time: '30 分鐘'
     },
 
     // ===== 毛孔痘疤 =====
@@ -9038,7 +9037,7 @@ function renderCourses() {
       <div class="browse-banner">
         <div class="browse-banner-tag">Korean Skin · Price List</div>
         <div class="browse-banner-title">韓國皮膚管理</div>
-        <div class="browse-banner-sub">極潤補水 · 去痘淨膚 · 毛孔痘疤 · 亮白淨斑 · 提拉塑顏</div>
+        <div class="browse-banner-sub">極潤補水 · 去痘淨膚 · 毛孔痘疤 · 亮白淨斑 · 輪廓管理</div>
       </div>
       ${renderGeneralGrid('select')}
     `;
@@ -9442,7 +9441,7 @@ function renderGeneralGrid(mode = 'browse') {
     // ===== 05 輪廓管理（獨立區塊，價位與韓國皮膚管理不同） =====
     html += renderCategory(
       '05 · 輪廓管理',
-      '手技全套 · L 套盒 · 儀器拉提 1200 發 · 極速拉提方案',
+      '手技全套 · L 套盒 · 儀器拉提 3000 發 · 輕塑拉提方案',
       ['kr_basic_aging', 'kr_advanced_aging', 'kr_premium_aging', 'lift_pure_1200']
     );
 
